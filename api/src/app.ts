@@ -1,4 +1,5 @@
 import express, { type NextFunction, type Request, type Response } from 'express';
+import { rutasProductos } from './rutas/productos.rutas.js';
 
 export const app = express();
 app.use(express.json());
@@ -7,7 +8,7 @@ app.get('/salud', (_req, res) => {
   res.json({ ok: true });
 });
 
-// TAREA M3: acá se conecta la ruta GET /productos.
+app.use('/productos', rutasProductos);
 
 app.use((_req, res) => {
   res.status(404).json({ error: 'Ruta no encontrada' });
