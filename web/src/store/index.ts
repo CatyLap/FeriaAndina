@@ -1,9 +1,10 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { useDispatch, useSelector } from 'react-redux';
+import { catalogoReducer } from './catalogoSlice';
 
 export const store = configureStore({
   reducer: {
-    // TAREA M3: acá se suma el slice catalogo.
+    catalogo: catalogoReducer,
   },
 });
 
